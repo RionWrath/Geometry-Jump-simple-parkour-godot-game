@@ -1,0 +1,316 @@
+[gd_scene load_steps=29 format=3 uid="uid://cmea65u6qurrb"]
+
+[ext_resource type="Script" uid="uid://f8pa6pw2ql5m" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://smd8m5m8ayi1" path="res://player_3d.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cqsjscma4o56n" path="res://Environment/Wall.gltf" id="2_7mycd"]
+[ext_resource type="PackedScene" uid="uid://c2ycs2mggqh0e" path="res://Environment/Wall_Doorway.gltf" id="3_272bh"]
+[ext_resource type="PackedScene" uid="uid://b5ke0flmdy40d" path="res://Parkour Level/level_1_parkour.tscn" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://b5veitc2qfwnx" path="res://Parkour Level/level_2_parkour.tscn" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://dspk2p14w3qby" path="res://Parkour Level/Level_3_parkour.tscn" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://bpde867lbx6b8" path="res://Environment/Barrel_A.gltf" id="9_dg77c"]
+[ext_resource type="PackedScene" uid="uid://vtq8jmsmk21r" path="res://Parkour Level/trap_platform.tscn" id="9_kek77"]
+[ext_resource type="PackedScene" uid="uid://b30t0oi150ooh" path="res://checkpoint.tscn" id="10_4c57u"]
+[ext_resource type="PackedScene" uid="uid://deo4f3iwf815e" path="res://Environment/Wall_Window_Open.gltf" id="10_yaehf"]
+[ext_resource type="PackedScene" uid="uid://mg1d640ln07d" path="res://Environment/Barrel_B.gltf" id="10_ycdy4"]
+[ext_resource type="PackedScene" uid="uid://dx3v58slq1kqo" path="res://Environment/Wall_Window_Closed.gltf" id="11_074og"]
+[ext_resource type="PackedScene" uid="uid://cuelwvr64xfbe" path="res://death_zone.tscn" id="11_efxa6"]
+[ext_resource type="PackedScene" uid="uid://b1a6mm7cux7p3" path="res://Environment/Box_A.gltf" id="11_w48qg"]
+[ext_resource type="PackedScene" uid="uid://cxfvo1h45twux" path="res://Environment/Dummy_Base.gltf" id="12_vivmo"]
+[ext_resource type="PackedScene" uid="uid://cgy030fkhneri" path="res://Environment/Floor.gltf" id="17_cegan"]
+[ext_resource type="PackedScene" uid="uid://byjxbrmre7fyb" path="res://Environment/Door_B.gltf" id="18_074og"]
+[ext_resource type="PackedScene" uid="uid://v605g5jocu2l" path="res://Scene]/pause_menu.tscn" id="19_cegan"]
+[ext_resource type="AudioStream" uid="uid://cx8gj068icx2c" path="res://Audio/GAME BACKGROUND MUSIC [NO COPYRIGHT] - Mixroba Studio (mp3cut.net).mp3" id="20_82xsv"]
+
+[sub_resource type="AudioStream" id="AudioStream_82xsv"]
+resource_local_to_scene = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_efxa6"]
+sky_top_color = Color(1.49205e-06, 0.394322, 0.620217, 1)
+sky_horizon_color = Color(0.452707, 0.665039, 0.758227, 1)
+ground_bottom_color = Color(0.101961, 0.145098, 0.180392, 1)
+ground_horizon_color = Color(0.262008, 0.538007, 0.699524, 1)
+sun_angle_max = 15.2
+sun_curve = 0.15529
+
+[sub_resource type="Sky" id="Sky_dg77c"]
+sky_material = SubResource("ProceduralSkyMaterial_efxa6")
+
+[sub_resource type="Environment" id="Environment_lquwl"]
+background_mode = 2
+sky = SubResource("Sky_dg77c")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="GDScript" id="GDScript_efxa6"]
+script/source = "extends WorldEnvironment
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cegan"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_074og"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[node name="Main" type="Node"]
+script = ExtResource("1_ig7tw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.440843, 0.822839, -0.358599, 0.254521, 0.497713, 0.829157, 0.860742, 0.274257, -0.428843, 2.69291, 81.5694, 63.2301)
+shadow_enabled = true
+
+[node name="Player3D" parent="." instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1305, 0.4848, 0.7819)
+footstep_sounds = Array[AudioStream]([SubResource("AudioStream_82xsv")])
+footstep_interval = 0.5
+
+[node name="Floor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.59, 0, 1.91)
+use_collision = true
+size = Vector3(44.6, 1, 21.4)
+material = SubResource("StandardMaterial3D_ig7tw")
+
+[node name="Level1 Parkour" parent="." instance=ExtResource("6_7mycd")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 13.9, 0.931604, 24.3)
+
+[node name="Level 2 Parkour" parent="." instance=ExtResource("7_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.2, 2.88347, 63.0703)
+
+[node name="Level 3 Parkour" parent="." instance=ExtResource("8_5vw27")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.3979, 6.94933, 84.9749)
+
+[node name="Last Part" type="Node" parent="."]
+
+[node name="TrapPlatform" parent="Last Part" instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 51.4314, 16.0424, 21.5978)
+
+[node name="TrapPlatform10" parent="Last Part" instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 45.0733, 16.0424, 27.6608)
+
+[node name="TrapPlatform11" parent="Last Part" instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 54.8274, 16.0424, 27.6608)
+
+[node name="TrapPlatform2" parent="Last Part" instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 57.4312, 15.1036, 21.0269)
+
+[node name="TrapPlatform3" parent="Last Part" instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 45.9102, 14.2473, 15.3276)
+
+[node name="TrapPlatform4" parent="Last Part" instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 53.8218, 13.875, 12.1299)
+
+[node name="TrapPlatform12" parent="Last Part" instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 60.9248, 15.5638, 20.2004)
+
+[node name="TrapPlatform5" parent="Last Part" instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 49.7353, 11.6648, 8.58645)
+
+[node name="TrapPlatform6" parent="Last Part" instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 49.8471, 9.91544, 2.41989)
+
+[node name="TrapPlatform7" parent="Last Part" instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 57.3123, 6.45656, 2.41989)
+
+[node name="TrapPlatform8" parent="Last Part" instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 43.5024, 6.75144, -4.02133)
+
+[node name="TrapPlatform9" parent="Last Part" instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 43.5024, 3.79226, 2.8772)
+
+[node name="Checkpoint" type="Node" parent="."]
+
+[node name="Checkpoint2" parent="Checkpoint" instance=ExtResource("10_4c57u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.31129, 3.59199, 35.8054)
+
+[node name="Checkpoint6" parent="Checkpoint" instance=ExtResource("10_4c57u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.1113, 0.29199, 10.4054)
+
+[node name="Checkpoint3" parent="Checkpoint" instance=ExtResource("10_4c57u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.0887, 15.692, 121.505)
+
+[node name="Checkpoint7" parent="Checkpoint" instance=ExtResource("10_4c57u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.9113, 20.092, 121.805)
+
+[node name="Checkpoint5" parent="Checkpoint" instance=ExtResource("10_4c57u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.9113, 18.592, 72.9054)
+
+[node name="Checkpoint4" parent="Checkpoint" instance=ExtResource("10_4c57u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.2887, 5.99199, 82.7054)
+
+[node name="DeathZOne" parent="." instance=ExtResource("11_efxa6")]
+transform = Transform3D(330.227, 0, 0, 0, 1, 0, 0, 0, 428.736, 24.6, -10.8, 37.4)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_lquwl")
+script = SubResource("GDScript_efxa6")
+
+[node name="World Building" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.7, 1, 1.5)
+
+[node name="Wall4" parent="World Building" instance=ExtResource("2_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1, -0.5, -5.8)
+visible = false
+
+[node name="Wall5" parent="World Building" instance=ExtResource("2_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.9, -0.5, -5.8)
+visible = false
+
+[node name="Wall8" parent="World Building" instance=ExtResource("2_7mycd")]
+transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 1, -14.7, -0.5, 1.3)
+visible = false
+
+[node name="Wall9" parent="World Building" instance=ExtResource("2_7mycd")]
+transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, -0.5, 1.3)
+visible = false
+
+[node name="Wall6" parent="World Building" instance=ExtResource("2_7mycd")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -15.7, -0.5, -4.1)
+visible = false
+
+[node name="Wall7" parent="World Building" instance=ExtResource("2_7mycd")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -8.4, -0.5, -4.1)
+visible = false
+
+[node name="Wall_Window_Open2" parent="World Building" instance=ExtResource("10_yaehf")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -15.7, -0.5, -0.4)
+visible = false
+
+[node name="Wall_Window_Closed2" parent="World Building" instance=ExtResource("11_074og")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -8.4, -0.5, -0.4)
+visible = false
+
+[node name="Barrel_A2" parent="World Building" instance=ExtResource("9_dg77c")]
+
+[node name="CSGCombiner3D3" type="CSGCombiner3D" parent="World Building/Barrel_A2"]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -0.366699, -0.5, -0.566666)
+use_collision = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="World Building/Barrel_A2/CSGCombiner3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0.4)
+radius = 0.59
+material = SubResource("StandardMaterial3D_cegan")
+
+[node name="Barrel_B2" parent="World Building" instance=ExtResource("10_ycdy4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 3.1)
+
+[node name="CSGCombiner3D2" type="CSGCombiner3D" parent="World Building/Barrel_B2"]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -0.366699, -0.5, -0.566666)
+use_collision = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="World Building/Barrel_B2/CSGCombiner3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0.4)
+radius = 0.59
+material = SubResource("StandardMaterial3D_cegan")
+
+[node name="Box_A2" parent="World Building" instance=ExtResource("11_w48qg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, -0.5, 6.6)
+
+[node name="Dummy_Base3" parent="World Building" instance=ExtResource("12_vivmo")]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -28.8667, -0.5, -0.966666)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="World Building/Dummy_Base3"]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World Building/Dummy_Base3/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.05)
+size = Vector3(0.8, 2.6, 1.1)
+material = SubResource("StandardMaterial3D_074og")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="World Building/Dummy_Base3/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.19209e-07, 1.1, 0)
+size = Vector3(2, 0.2, 0.2)
+material = SubResource("StandardMaterial3D_074og")
+
+[node name="Dummy_Base4" parent="World Building" instance=ExtResource("12_vivmo")]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -28.8667, -0.5, -3.36667)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="World Building/Dummy_Base4"]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World Building/Dummy_Base4/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.05)
+size = Vector3(0.8, 2.6, 1.1)
+material = SubResource("StandardMaterial3D_074og")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="World Building/Dummy_Base4/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.19209e-07, 1.1, 0)
+size = Vector3(2, 0.2, 0.2)
+material = SubResource("StandardMaterial3D_074og")
+
+[node name="Dummy_Base5" parent="World Building" instance=ExtResource("12_vivmo")]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -28.8667, -0.5, -5.76667)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="World Building/Dummy_Base5"]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World Building/Dummy_Base5/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.05)
+size = Vector3(0.8, 2.6, 1.1)
+material = SubResource("StandardMaterial3D_074og")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="World Building/Dummy_Base5/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.19209e-07, 1.1, 0)
+size = Vector3(2, 0.2, 0.2)
+material = SubResource("StandardMaterial3D_074og")
+
+[node name="Wall_Doorway2" parent="World Building" instance=ExtResource("3_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.8, -0.5, 1.3)
+visible = false
+
+[node name="Floor2" parent="World Building" instance=ExtResource("17_cegan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.9, -0.9, -1)
+visible = false
+
+[node name="Floor3" parent="World Building" instance=ExtResource("17_cegan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, -0.9, -1)
+visible = false
+
+[node name="Floor4" parent="World Building" instance=ExtResource("17_cegan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, -0.9, -3.8)
+visible = false
+
+[node name="Floor5" parent="World Building" instance=ExtResource("17_cegan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, -0.9, -3.8)
+visible = false
+
+[node name="Floor6" parent="World Building" instance=ExtResource("17_cegan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 3.4, -0.8)
+visible = false
+
+[node name="Floor7" parent="World Building" instance=ExtResource("17_cegan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.3, 3.4, -0.8)
+visible = false
+
+[node name="Floor8" parent="World Building" instance=ExtResource("17_cegan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.3, 3.4, -3.6)
+visible = false
+
+[node name="Floor9" parent="World Building" instance=ExtResource("17_cegan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.9, 3.4, -3.6)
+visible = false
+
+[node name="Door_B2" parent="World Building" instance=ExtResource("18_074og")]
+transform = Transform3D(-5.96046e-08, 0, -1, 0, 1, 0, 1, 0, -5.96046e-08, -12.8, -0.3, 1.5)
+visible = false
+
+[node name="PauseMenu" parent="." instance=ExtResource("19_cegan")]
+visible = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("20_82xsv")
+volume_db = -0.993
+autoplay = true

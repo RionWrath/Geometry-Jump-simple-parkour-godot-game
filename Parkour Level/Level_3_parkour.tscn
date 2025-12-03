@@ -1,0 +1,135 @@
+[gd_scene load_steps=7 format=3 uid="uid://dspk2p14w3qby"]
+
+[ext_resource type="PackedScene" uid="uid://ca6glspn4bkml" path="res://Parkour Level/movingPlatform.tscn" id="1_2lva3"]
+[ext_resource type="PackedScene" uid="uid://cp4top5u5ho17" path="res://Parkour Level/movingPlatformUpDown.tscn" id="2_kh3dx"]
+[ext_resource type="PackedScene" uid="uid://dgxlpmrkcka5k" path="res://Parkour Level/WallPush.tscn" id="3_6wlu7"]
+[ext_resource type="PackedScene" uid="uid://d0hbdvgj5ee17" path="res://Parkour Level/object rotate.tscn" id="3_fvplr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fvplr"]
+albedo_color = Color(0.549544, 0.670143, 0.708896, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h3f5e"]
+albedo_color = Color(1.92523e-07, 0.606391, 0.483464, 1)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="MovingPlatform" parent="." instance=ExtResource("1_2lva3")]
+transform = Transform3D(-1.18021e-07, 0, 2.7, 0, 1, 0, -2.7, 0, -1.18021e-07, 17.8, 7.8, 36.7)
+
+[node name="MovingPlatform2" parent="." instance=ExtResource("1_2lva3")]
+transform = Transform3D(-1.18021e-07, 0, -2.7, 0, 1, 0, 2.7, 0, -1.18021e-07, 23.2, 7.8, 36.7)
+
+[node name="MovingPlatform4" parent="." instance=ExtResource("1_2lva3")]
+transform = Transform3D(-1.18021e-07, 0, -2.7, 0, 1, 0, 2.7, 0, -1.18021e-07, 34.5, 7.8, 36.7)
+
+[node name="MovingPlatform3" parent="." instance=ExtResource("1_2lva3")]
+transform = Transform3D(0, 0, 2.7, 0, 1, 0, -2.7, 0, 0, 28.6, 7.8, 36.6)
+
+[node name="MovingPlatform5" parent="." instance=ExtResource("2_kh3dx")]
+transform = Transform3D(-1.18764e-07, 0, 2.1, 0, 1, 0, -2.717, 0, -9.17939e-08, 44.2, 9.7, 36.6)
+
+[node name="MovingPlatform6" parent="." instance=ExtResource("2_kh3dx")]
+transform = Transform3D(1.18764e-07, -8.74228e-08, -2.1, -1.03827e-14, -1, 1.83588e-07, -2.717, 0, -9.17939e-08, 48.6, 9.7, 36.6)
+
+[node name="MovingPlatform7" parent="." instance=ExtResource("2_kh3dx")]
+transform = Transform3D(1.18764e-07, -3.82137e-15, -2.1, -2.37528e-07, -1, 0, -2.717, 8.74228e-08, -9.17939e-08, 58.6, 9.7, 36.6)
+
+[node name="MovingPlatform8" parent="." instance=ExtResource("2_kh3dx")]
+transform = Transform3D(-1.18764e-07, 0, -2.1, 0, 1, 0, 2.717, 0, -9.17939e-08, 53.3, 9.7, 36.6)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 8.6306, 0, 0, 0, 8.6306, 0, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.519688, 0.997995, 2.67184)
+size = Vector3(0.461914, 2.50427, 6.27367)
+material = SubResource("StandardMaterial3D_fvplr")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGCombiner3D/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00824404, 1.54813)
+operation = 2
+radius = 0.445
+radial_segments = 9
+rings = 36
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(4.60357, 0, 0, 0, 1, 0, 0, 0, 1.09721, -1.87368, -0.134505, -0.0440753)
+size = Vector3(1, 0.205078, 0.811371)
+material = SubResource("StandardMaterial3D_h3f5e")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(4.60357, 0, 0, 0, 1, 0, 0, 0, 1.09721, -1.85332, 0.129242, 0.262896)
+size = Vector3(0.971069, 0.330505, 0.236382)
+material = SubResource("StandardMaterial3D_h3f5e")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(4.60357, 0, 0, 0, 1, 0, 0, 0, 1.09721, -1.68711, 0.255452, 1.02303)
+size = Vector3(0.918945, 0.0594482, 0.236382)
+material = SubResource("StandardMaterial3D_h3f5e")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(4.60357, 0, 0, 0, 1, 0, 0, 0, 1.09721, -1.68711, 0.533921, 1.76766)
+size = Vector3(0.918945, 0.0594482, 0.236382)
+material = SubResource("StandardMaterial3D_h3f5e")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(4.60357, 0, 0, 0, 1, 0, 0, 0, 1.09721, -1.68711, 0.914634, 2.24514)
+size = Vector3(0.918945, 0.0594482, 0.236382)
+material = SubResource("StandardMaterial3D_h3f5e")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(4.60357, 0, 0, 0, 1, 0, 0, 0, 1.09721, -1.40667, 0.620619, 2.97564)
+size = Vector3(0.918945, 0.0594482, 0.236382)
+material = SubResource("StandardMaterial3D_h3f5e")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(4.60357, 0, 0, 0, 1, 0, 0, 0, 1.09721, -1.15379, 0.903119, 3.36703)
+size = Vector3(0.918945, 0.0594482, 0.236382)
+material = SubResource("StandardMaterial3D_h3f5e")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(4.60357, 0, 0, 0, 1, 0, 0, 0, 1.09721, 5.47836, 0.932314, 4.23773)
+size = Vector3(4.05585, 0.0594482, 0.663113)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(4.60357, 0, 0, 0, 1, 0, 0, 0, 1.09721, 39.7539, 0.951079, 4.23773)
+size = Vector3(0.7, 0.3, 0.663113)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(4.60357, 0, 0, 0, 1, 0, 0, 0, 1.09721, 63.1841, 1.17123, -3.70472)
+size = Vector3(1, 0.3, 0.8)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(4.60357, 0, 0, 0, 1, 0, 0, 0, 1.09721, -1.66582, 1.25514, 1.62034)
+size = Vector3(0.918945, 0.0594482, 0.236382)
+material = SubResource("StandardMaterial3D_h3f5e")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(4.60357, 0, 0, 0, 0.999969, 0, 0, 0, 1.09718, 63.2934, 1.17123, -0.774714)
+size = Vector3(0.5, 0.3, 9.8)
+
+[node name="WallPush" parent="." instance=ExtResource("3_6wlu7")]
+transform = Transform3D(4.14321, 0, 0, 0, 2.07128, 0, 0, 0, 1.81811, 63.3934, 13.6084, 26.9462)
+
+[node name="WallPush2" parent="." instance=ExtResource("3_6wlu7")]
+transform = Transform3D(4.14321, 0, 0, 0, 2.07128, 0, 0, 0, 1.81811, 63.1934, 12.8084, 21.2462)
+
+[node name="WallPush3" parent="." instance=ExtResource("3_6wlu7")]
+transform = Transform3D(4.14321, 0, 0, 0, 2.07128, 0, 0, 0, 1.81811, 62.6934, 13.6084, 14.4462)
+
+[node name="WallPush4" parent="." instance=ExtResource("3_6wlu7")]
+transform = Transform3D(4.14321, 0, 0, 0, 2.07128, 0, 0, 0, 1.81811, 62.9934, 13.6084, 12.2462)
+
+[node name="WallPush5" parent="." instance=ExtResource("3_6wlu7")]
+transform = Transform3D(4.14321, 0, 0, 0, 2.07128, 0, 0, 0, 1.81811, 62.9934, 12.5084, 5.84623)
+
+[node name="WallPush6" parent="." instance=ExtResource("3_6wlu7")]
+transform = Transform3D(4.14321, 0, 0, 0, 2.07128, 0, 0, 0, 1.81811, 63.6935, 12.7084, 2.44623)
+
+[node name="WallPush7" parent="." instance=ExtResource("3_6wlu7")]
+transform = Transform3D(4.14321, 0, 0, 0, 2.07128, 0, 0, 0, 1.81811, 63.1934, 12.4084, -3.25377)
+
+[node name="AnimatableBody3D" parent="." instance=ExtResource("3_fvplr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.5, 13.3, -31.2)
+rotation_speed = 90.0

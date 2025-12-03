@@ -1,0 +1,47 @@
+[gd_scene load_steps=2 format=3 uid="uid://v605g5jocu2l"]
+
+[ext_resource type="Script" uid="uid://bvrtyyrlcq6kr" path="res://Scene]/pause_menu.gd" id="1_cqr16"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_cqr16")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.290196)
+
+[node name="MainMargin" type="MarginContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -33.0
+offset_right = 48.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuButtons" type="VBoxContainer" parent="MainMargin"]
+layout_mode = 2
+theme_override_constants/separation = 75
+alignment = 1
+
+[node name="ResumeButton" type="Button" parent="MainMargin/MenuButtons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 76
+text = "Resume Game
+"
+
+[node name="QuitButton" type="Button" parent="MainMargin/MenuButtons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 76
+text = "Quit"
+
+[connection signal="pressed" from="MainMargin/MenuButtons/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="MainMargin/MenuButtons/QuitButton" to="." method="_on_main_menu_button_pressed"]

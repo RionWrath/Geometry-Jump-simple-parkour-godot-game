@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://cuelwvr64xfbe"]
+
+[ext_resource type="Script" uid="uid://dnic070ahb5jr" path="res://death_zone.gd" id="1_sdten"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rentr"]
+
+[node name="DeathZOne" type="Area3D"]
+script = ExtResource("1_sdten")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_rentr")
+debug_color = Color(0.304586, 0.427072, 1, 1)

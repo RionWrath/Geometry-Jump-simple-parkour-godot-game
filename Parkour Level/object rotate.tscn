@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://d0hbdvgj5ee17"]
+
+[ext_resource type="Script" uid="uid://d3a34silhwu3l" path="res://Parkour Level/object rotate.gd" id="1_om53x"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_om53x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ps42y"]
+
+[node name="AnimatableBody3D" type="AnimatableBody3D"]
+sync_to_physics = false
+script = ExtResource("1_om53x")
+rotation_speed = 60.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.9233e-07, 24.1667, 0, -4.4, -1.05636e-06, 0, 0, 0, 2, 0, 0, 0)
+mesh = SubResource("BoxMesh_om53x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(-1.9233e-07, 24.1667, 0, -4.4, -1.05636e-06, 0, 0, 0, 1.99999, 0, 0, 0)
+shape = SubResource("BoxShape3D_ps42y")

@@ -1,0 +1,148 @@
+[gd_scene load_steps=17 format=3 uid="uid://b5ke0flmdy40d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_btpic"]
+albedo_color = Color(0.277528, 0.277528, 0.277528, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w77p4"]
+albedo_color = Color(0.31802, 0.31802, 0.31802, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ifrqe"]
+albedo_color = Color(0.41598, 0.41598, 0.41598, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g3pvt"]
+albedo_color = Color(0.415686, 0.415686, 0.415686, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3hg0a"]
+albedo_color = Color(0.415686, 0.415686, 0.415686, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4m4li"]
+albedo_color = Color(0.415686, 0.415686, 0.415686, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u2crx"]
+albedo_color = Color(0.415686, 0.415686, 0.415686, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xenoe"]
+albedo_color = Color(0.415686, 0.415686, 0.415686, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_icjkg"]
+albedo_color = Color(0.660636, 0.515422, 0.516691, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4mgbe"]
+albedo_color = Color(0.803171, 0.678394, 0.87428, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aarln"]
+albedo_color = Color(0.295782, 0.546512, 0.765974, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_he341"]
+albedo_color = Color(0.608194, 0.414715, 0.100719, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1wuxf"]
+albedo_color = Color(0.0827725, 0.581634, 0.680025, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ipkib"]
+albedo_color = Color(0.494902, 0.0713667, 0.20456, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2668a"]
+albedo_color = Color(0.270227, 0.663075, 0.701793, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y1smh"]
+albedo_color = Color(0.521569, 0.513726, 0.188235, 1)
+
+[node name="Level1 Parkour" type="Node3D"]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+transform = Transform3D(2.50445, 0, 0, 0, 2.50445, 0, 0, 0, 2.50445, -4.96469, -0.451335, -2.06862)
+use_collision = true
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.600916, -0.101756, 2.75966)
+size = Vector3(8.60183, 0.2, 7.69019)
+material = SubResource("StandardMaterial3D_btpic")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75906, -1.02826, 15.7519)
+size = Vector3(5.26594, 0.2, 23.7631)
+material = SubResource("StandardMaterial3D_w77p4")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1, 2.23197, 0.533146, 0.731689)
+size = Vector3(0.869141, 1.2239, 3.46338)
+material = SubResource("StandardMaterial3D_ifrqe")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="CSGCombiner3D"]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1, -0.447805, 0.00698698, 0.00706333)
+polygon = PackedVector2Array(0, 0, 0.9, 0.5, 2, 1.1, 2, 0)
+material = SubResource("StandardMaterial3D_g3pvt")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-1.09998, 0, 0.00628326, 0, 1.1, 0, -0.00691158, 0, -0.99998, 2.64884, -0.537286, 8.10107)
+size = Vector3(2.65088, 0.972302, 4.00946)
+material = SubResource("StandardMaterial3D_3hg0a")
+
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="CSGCombiner3D"]
+transform = Transform3D(-1.09852, 0, -0.051813, 0, 1.1, 0, 0.0569943, 0, -0.998657, 6.24329, -1.03135, 9.00866)
+polygon = PackedVector2Array(0, 0, 0.927862, 0.41219, 2.00465, 0.94002, 2, 0)
+material = SubResource("StandardMaterial3D_4m4li")
+
+[node name="CSGCombiner3D2" type="CSGCombiner3D" parent="."]
+transform = Transform3D(2.50445, 0, 0, 0, 2.50445, 0, 0, 0, 2.50445, 11.5647, 1.05134, 4.81862)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D2"]
+size = Vector3(5, 1.2, 7.7)
+material = SubResource("StandardMaterial3D_u2crx")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 25.8969)
+size = Vector3(5, 1.2, 7.7)
+material = SubResource("StandardMaterial3D_xenoe")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.36106, -0.568642, 4.97356)
+material = SubResource("StandardMaterial3D_icjkg")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCombiner3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.574888, -0.568642, 6.11099)
+material = SubResource("StandardMaterial3D_4mgbe")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGCombiner3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0358105, -0.568642, 9.67291)
+material = SubResource("StandardMaterial3D_aarln")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="CSGCombiner3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.10978, -0.568642, 8.02971)
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="CSGCombiner3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.177395, -0.568642, 11.4449)
+material = SubResource("StandardMaterial3D_he341")
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="CSGCombiner3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.997026, -0.847757, 12.237)
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="CSGCombiner3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.82098, -0.568642, 12.9637)
+material = SubResource("StandardMaterial3D_1wuxf")
+
+[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="CSGCombiner3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62213, -0.568642, 14.1236)
+
+[node name="CSGCylinder3D9" type="CSGCylinder3D" parent="CSGCombiner3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05688, -0.568642, 14.508)
+
+[node name="CSGCylinder3D10" type="CSGCylinder3D" parent="CSGCombiner3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05688, -0.568642, 16.464)
+material = SubResource("StandardMaterial3D_ipkib")
+
+[node name="CSGCylinder3D11" type="CSGCylinder3D" parent="CSGCombiner3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.57366, -0.568642, 16.464)
+material = SubResource("StandardMaterial3D_2668a")
+
+[node name="CSGCylinder3D12" type="CSGCylinder3D" parent="CSGCombiner3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.57366, -0.568642, 18.76)
+
+[node name="CSGCylinder3D13" type="CSGCylinder3D" parent="CSGCombiner3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.11973, -0.568642, 18.76)
+
+[node name="CSGCylinder3D14" type="CSGCylinder3D" parent="CSGCombiner3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0325298, -0.568642, 21.2091)
+material = SubResource("StandardMaterial3D_y1smh")

@@ -1,0 +1,87 @@
+[gd_scene load_steps=6 format=3 uid="uid://b4ronis21n0d2"]
+
+[ext_resource type="Script" uid="uid://5cdekxnfvwdh" path="res://Scene]/main_menu.gd" id="1_06t4h"]
+[ext_resource type="Texture2D" uid="uid://bc1ri0oqh3mfe" path="res://Shader/Untitled.jpg" id="2_7vrkn"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fu7sn"]
+
+[sub_resource type="FontVariation" id="FontVariation_06t4h"]
+
+[sub_resource type="FontVariation" id="FontVariation_7vrkn"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_06t4h")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="UI"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(1.38347, 1.38347)
+texture = ExtResource("2_7vrkn")
+
+[node name="Background" type="ColorRect" parent="UI"]
+material = SubResource("CanvasItemMaterial_fu7sn")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 27.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(28.6248, 16.1054)
+color = Color(0, 0, 0, 0.454902)
+
+[node name="MainMargin" type="MarginContainer" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -304.0
+offset_top = -16.0
+offset_right = 768.0
+offset_bottom = 94.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.851509, 0.851509)
+theme_override_constants/margin_left = 800
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 800
+theme_override_constants/margin_bottom = 80
+
+[node name="MenuButtons" type="VBoxContainer" parent="UI/MainMargin"]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="UI/MainMargin/MenuButtons"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_06t4h")
+theme_override_font_sizes/font_size = 170
+text = "GEOMETRY JUMP"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="UI/MainMargin/MenuButtons"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_7vrkn")
+theme_override_font_sizes/font_size = 75
+text = "Play Game"
+
+[node name="OptionButton" type="Button" parent="UI/MainMargin/MenuButtons"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_7vrkn")
+theme_override_font_sizes/font_size = 75
+text = "Options"
+
+[node name="QuitButton" type="Button" parent="UI/MainMargin/MenuButtons"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_7vrkn")
+theme_override_font_sizes/font_size = 75
+text = "Quit"
+
+[connection signal="pressed" from="UI/MainMargin/MenuButtons/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="UI/MainMargin/MenuButtons/OptionButton" to="." method="_on_option_button_pressed"]
+[connection signal="pressed" from="UI/MainMargin/MenuButtons/QuitButton" to="." method="_on_quit_button_pressed"]

@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://b30t0oi150ooh"]
+
+[ext_resource type="Script" uid="uid://i1osyfkmqycw" path="res://checkpoint.gd" id="1_luqgl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_njsvn"]
+size = Vector3(1, 9.72418, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_luqgl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r6hke"]
+transparency = 1
+albedo_color = Color(0.309804, 0.572549, 0.643137, 0.333333)
+
+[node name="Checkpoint" type="Area3D"]
+script = ExtResource("1_luqgl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(3.19556, 0, 0, 0, 0.383976, 0, 0, 0, 2.92931, 0, -0.0716096, 0)
+shape = SubResource("BoxShape3D_njsvn")
+debug_color = Color(0.514227, 0.575861, 0.0681521, 0.42)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(3.19556, 0, 0, 0, 1.76814, 0, 0, 0, 2.92931, 0, 0, 0)
+mesh = SubResource("CylinderMesh_luqgl")
+surface_material_override/0 = SubResource("StandardMaterial3D_r6hke")

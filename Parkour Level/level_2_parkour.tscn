@@ -1,0 +1,97 @@
+[gd_scene load_steps=5 format=3 uid="uid://b5veitc2qfwnx"]
+
+[ext_resource type="PackedScene" uid="uid://vtq8jmsmk21r" path="res://Parkour Level/trap_platform.tscn" id="1_7rhes"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ei3i8"]
+albedo_color = Color(0.415686, 0.415686, 0.415686, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wmbam"]
+albedo_color = Color(0.415686, 0.415686, 0.415686, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7rhes"]
+albedo_color = Color(1, 0.866667, 0, 1)
+
+[node name="Level 2 Parkour" type="Node3D"]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 1.19209e-07, 0, -4.795)
+size = Vector3(5, 1.2, 30.6)
+material = SubResource("StandardMaterial3D_ei3i8")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 1.19209e-07, 1.25, 18.175)
+size = Vector3(5, 3.7, 11.2)
+material = SubResource("StandardMaterial3D_wmbam")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="CSGCombiner3D"]
+transform = Transform3D(-2.17684e-07, 0, -4.9764, 0, 3.15, 0, 4.98002, 0, -2.17525e-07, -2.46906, 0.6, 7.05)
+polygon = PackedVector2Array(0, 0, 0.4, 0.3, 1, 0.8, 1, 0)
+material = SubResource("StandardMaterial3D_wmbam")
+
+[node name="True Block" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 0.6, 1.95, 17.405)
+use_collision = true
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="True Block"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 0, -4.22273)
+size = Vector3(3.2, 3.7, 3.1)
+material = SubResource("StandardMaterial3D_7rhes")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="True Block"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.9, 0, 5.34091)
+size = Vector3(3.2, 3.7, 3.1)
+material = SubResource("StandardMaterial3D_7rhes")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="True Block"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 0, -7.45455)
+size = Vector3(3.2, 3.7, 3)
+material = SubResource("StandardMaterial3D_7rhes")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="True Block"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 0, -9.2)
+size = Vector3(3.2, 3.7, 3)
+material = SubResource("StandardMaterial3D_7rhes")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="True Block"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3, 0, 0.372723)
+size = Vector3(3.2, 3.7, 3)
+material = SubResource("StandardMaterial3D_7rhes")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="True Block"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 0, 1.97727)
+size = Vector3(3.2, 3.7, 3.1)
+material = SubResource("StandardMaterial3D_7rhes")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="True Block"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, -2.25455)
+size = Vector3(3.2, 3.7, 3)
+material = SubResource("StandardMaterial3D_7rhes")
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="True Block"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, 1.55454)
+size = Vector3(3.2, 3.7, 3.2)
+material = SubResource("StandardMaterial3D_7rhes")
+
+[node name="TrapPlatform" parent="." instance=ExtResource("1_7rhes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 6, 1.25, 19.105)
+
+[node name="TrapPlatform2" parent="." instance=ExtResource("1_7rhes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 12, 1.95, 18.005)
+
+[node name="TrapPlatform3" parent="." instance=ExtResource("1_7rhes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 11.8, 1.95, 27.905)
+
+[node name="TrapPlatform4" parent="." instance=ExtResource("1_7rhes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 17.4, 1.95, 23.905)
+
+[node name="TrapPlatform5" parent="." instance=ExtResource("1_7rhes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 24.9, 1.95, 29.005)
+
+[node name="TrapPlatform6" parent="." instance=ExtResource("1_7rhes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 23.1, 1.95, 13.305)
+
+[node name="TrapPlatform7" parent="." instance=ExtResource("1_7rhes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 30.2, 1.95, 23.305)
